@@ -25,11 +25,7 @@
   <body class="min-h-screen bg-[#EFE8DB] font-sans text-[#26382E]">
     <header class="border-b border-[#D4CBBB] bg-[#FAF7F0] px-4 py-5 sm:px-8">
       <div class="mx-auto flex max-w-screen-2xl items-center justify-between">
-        <a
-          href="#"
-          class="flex flex-col text-[#26382E]"
-          aria-label="FloraDesk home"
-        >
+        <a href="#" class="flex flex-col text-[#26382E]">
           <strong class="text-2xl font-bold tracking-tight">FloraDesk</strong>
           <small class="text-xs text-[#72796F]">Nursery Inventory</small>
         </a>
@@ -39,7 +35,6 @@
     <main class="mx-auto max-w-screen-2xl px-4 py-7 sm:px-8 sm:py-10">
       <!-- Page introduction -->
       <section
-        aria-labelledby="page-title"
         class="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between"
       >
         <div>
@@ -71,7 +66,6 @@
 
       <!-- Inventory summary -->
       <section
-        aria-label="Inventory summary"
         class="grid grid-cols-1 gap-5 border-y border-[#D4CBBB] py-5 sm:grid-cols-3 sm:gap-0"
       >
         <article
@@ -85,7 +79,6 @@
           <p
             class="my-2 text-3xl font-semibold text-[#26382E]"
             id="total-references"
-            aria-live="polite"
           >
             0
           </p>
@@ -103,14 +96,13 @@
           <p
             class="my-2 text-3xl font-semibold text-[#26382E]"
             id="total-quantity"
-            aria-live="polite"
           >
             0
           </p>
           <p class="text-xs text-[#72796F]">Across all references</p>
         </article>
 
-        <article class=" text-center sm:pl-6">
+        <article class="text-center sm:pl-6">
           <h2
             class="text-xs font-semibold uppercase tracking-wider text-[#72796F]"
           >
@@ -119,7 +111,6 @@
           <p
             class="my-2 text-3xl font-semibold text-[#26382E]"
             id="total-value"
-            aria-live="polite"
           >
             0 DH
           </p>
@@ -129,7 +120,6 @@
 
       <!-- Weather panel -->
       <section
-        aria-labelledby="weather-title"
         class="my-8 grid gap-6 border border-[#D4CBBB] bg-[#FAF7F0] p-5 sm:p-7 lg:grid-cols-2 lg:items-center"
       >
         <div>
@@ -177,26 +167,11 @@
             </button>
           </form>
 
-          <p
-            id="weather-loading"
-            role="status"
-            class="mt-3 text-sm text-[#496653]"
-            hidden
-          >
+          <p id="weather-loading" class="mt-3 text-sm text-[#496653]" hidden>
             Loading weather...
           </p>
-          <p
-            id="weather-error"
-            role="alert"
-            class="mt-3 text-sm text-[#B66C50]"
-            hidden
-          ></p>
-          <p
-            id="weather-status"
-            role="status"
-            aria-live="polite"
-            class="mt-2 text-xs text-[#72796F]"
-          ></p>
+          <p id="weather-error" class="mt-3 text-sm text-[#B66C50]" hidden></p>
+          <p id="weather-status" class="mt-2 text-xs text-[#72796F]"></p>
         </div>
 
         <div
@@ -229,7 +204,7 @@
       </section>
 
       <!-- Plant inventory -->
-      <section aria-labelledby="inventory-title" class="pt-3">
+      <section class="pt-3">
         <div
           class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
@@ -247,7 +222,7 @@
             </h2>
           </div>
 
-          <p class="text-sm text-[#72796F]" aria-live="polite">
+          <p class="text-sm text-[#72796F]">
             <strong
               id="critical-stock-count"
               class="font-semibold text-[#B66C50]"
@@ -260,7 +235,7 @@
 
         <form
           id="inventory-controls"
-          class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(240px,1.6fr)_minmax(160px,1fr)_minmax(160px,1fr)_auto] lg:items-end"
+          class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
         >
           <div>
             <label
@@ -329,33 +304,17 @@
           </button>
         </form>
 
-        <p
-          id="inventory-loading"
-          role="status"
-          class="my-5 text-sm text-[#496653]"
-          hidden
-        >
+        <p id="inventory-loading" class="my-5 text-sm text-[#496653]" hidden>
           Loading plants...
         </p>
-        <p
-          id="inventory-error"
-          role="alert"
-          class="my-5 text-sm text-[#B66C50]"
-          hidden
-        ></p>
-        <p
-          id="inventory-empty"
-          role="status"
-          class="my-5 text-sm text-[#72796F]"
-          hidden
-        >
+        <p id="inventory-error" class="my-5 text-sm text-[#B66C50]" hidden></p>
+        <p id="inventory-empty" class="my-5 text-sm text-[#72796F]" hidden>
           No plants match your search.
         </p>
 
         <div
           id="plant-grid"
           class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
-          aria-label="Plant inventory"
         ></div>
 
         <div
@@ -373,8 +332,7 @@
     <!-- One dialog is reused for both adding and editing a plant -->
     <dialog
       id="plant-dialog"
-      aria-labelledby="plant-dialog-title"
-      class="w-[min(92vw,620px)] max-h-[90vh] overflow-y-auto rounded-sm border border-[#D4CBBB] bg-[#FAF7F0] p-0 text-[#26382E] shadow-xl backdrop:bg-[#26382E]/50"
+      class="w-11/12 max-w-lg max-h-screen overflow-y-auto rounded-sm border border-[#D4CBBB] bg-[#FAF7F0] p-0 text-[#26382E] shadow-lg"
     >
       <form id="plant-form" class="p-5 sm:p-7">
         <div
@@ -393,7 +351,6 @@
           <button
             type="button"
             id="close-plant-dialog"
-            aria-label="Close form"
             class="px-2 text-2xl leading-none text-[#72796F] hover:text-[#26382E]"
           >
             ×
@@ -415,14 +372,11 @@
               id="plant-name"
               name="name"
               required
-              aria-describedby="plant-name-error"
-              aria-invalid="false"
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
             <small
               id="plant-name-error"
               class="mt-1 block text-xs text-[#B66C50]"
-              aria-live="polite"
             ></small>
           </div>
 
@@ -508,14 +462,11 @@
               min="0"
               step="1"
               required
-              aria-describedby="plant-quantity-error"
-              aria-invalid="false"
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
             <small
               id="plant-quantity-error"
               class="mt-1 block text-xs text-[#B66C50]"
-              aria-live="polite"
             ></small>
           </div>
 
@@ -533,14 +484,11 @@
               min="0.01"
               step="0.01"
               required
-              aria-describedby="plant-price-error"
-              aria-invalid="false"
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
             <small
               id="plant-price-error"
               class="mt-1 block text-xs text-[#B66C50]"
-              aria-live="polite"
             ></small>
           </div>
 
@@ -557,24 +505,16 @@
               id="plant-image"
               name="image"
               placeholder="https://..."
-              aria-describedby="plant-image-error"
-              aria-invalid="false"
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
             <small
               id="plant-image-error"
               class="mt-1 block text-xs text-[#B66C50]"
-              aria-live="polite"
             ></small>
           </div>
         </div>
 
-        <p
-          id="plant-form-error"
-          role="alert"
-          class="mt-4 text-sm text-[#B66C50]"
-          hidden
-        ></p>
+        <p id="plant-form-error" class="mt-4 text-sm text-[#B66C50]" hidden></p>
 
         <div class="mt-7 flex justify-end gap-3 border-t border-[#D4CBBB] pt-5">
           <button
