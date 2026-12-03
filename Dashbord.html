@@ -6,6 +6,8 @@
     <meta name="description" content="FloraDesk nursery inventory dashboard" />
     <title>FloraDesk | Nursery Dashboard</title>
 
+    <script src="js/localstorage.js" defer></script>
+    <script src="js/crud.js" defer></script>
     <script src="js/ui.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="https://unpkg.com/notifyx@latest/dist/notifyx.min.js"></script>
@@ -481,7 +483,6 @@
               class="mb-1 block text-xs font-semibold text-[#496653]"
             >
               Plant image URL
-              <span class="font-normal text-[#72796F]">(optional)</span>
             </label>
             <input
               type="url"
@@ -513,6 +514,13 @@
             class="rounded-sm bg-[#496653] px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] hover:bg-[#354F3E] focus:outline-none focus:ring-2 focus:ring-[#879985] focus:ring-offset-2"
           >
             Save plant
+          </button>
+                    <button
+            type="submit"
+            id="update-plant-button"
+            class="rounded-sm bg-[#496653] px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] hover:bg-[#354F3E] focus:outline-none focus:ring-2 focus:ring-[#879985] focus:ring-offset-2 hidden"
+          >
+            Update plant
           </button>
         </div>
       </form>
