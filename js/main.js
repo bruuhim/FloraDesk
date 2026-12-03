@@ -20,18 +20,27 @@ closePlantDialog.addEventListener("click", () => {
 
 async function loadPlantsJson() {
   try {
-    const response = await fetch("./js/plants.json");
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    const data = await response.json();
-    plants = data.plants;
+    const savedPlants = readPlantsFromLS();
 
-    // console.log(plants);
+    if (savedPlants !== null) {
+      plants = savedPlants;
+    } else {
+      const response = await fetch("./js/plants.json");
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      plants = data.plants;
+
+      savePlantsToLS();
+    }
+
     displayPlants(plants);
     displayCategories();
   } catch (error) {
-    console.error("Error fetching JSON:", error);
+    console.error("Error loading plants:", error);
   }
 }
 
@@ -139,3 +148,5 @@ searchInput();
 categoriesFilter();
 plantsSort();
 resetFilters();
+addPlants();
+editPlants();
