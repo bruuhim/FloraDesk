@@ -5,6 +5,9 @@ const plantDialog = document.getElementById("plant-dialog");
 const plantGrid = document.getElementById("plant-grid");
 const categoryFilter = document.getElementById("category-filter");
 const plantSearch = document.getElementById("plant-search");
+const sortPlants = document.getElementById("sort-plants");
+const resetFiltersButton = document.getElementById("reset-filters-button");
+const inventoryControls = document.getElementById("inventory-controls");
 
 addPlantButton.addEventListener("click", (event) => {
   event.preventDefault();
@@ -24,7 +27,7 @@ async function loadPlantsJson() {
     const data = await response.json();
     plants = data.plants;
 
-    console.log(plants);
+    // console.log(plants);
     displayPlants(plants);
     displayCategories();
   } catch (error) {
@@ -79,34 +82,60 @@ function displayPlants(plants) {
   inventorySummary();
 }
 
-function searchInput() {
-  plantSearch.addEventListener("input", () => {
-    let searchValue = plantSearch.value.toLowerCase();
+function scsDisplay() {
+  let displayedPlants = [...plants];
 
-    let searchedPlants = plants.filter((plant) => {
-      return (
-        plant.name.toLowerCase().includes(searchValue) ||
-        plant.scientificName.toLowerCase().includes(searchValue)
-      );
+  // Search
+  let searchValue = plantSearch.value.toLowerCase();
+
+  displayedPlants = displayedPlants.filter((plant) => {
+    return (
+      plant.name.toLowerCase().includes(searchValue) ||
+      plant.scientificName.toLowerCase().includes(searchValue)
+    );
+  });
+
+  // Category filter
+  if (categoryFilter.value !== "all") {
+    displayedPlants = displayedPlants.filter((plant) => {
+      return plant.category === categoryFilter.value;
     });
+  }
 
-    displayPlants(searchedPlants);
-  });
-}
+  // Sort
+  if (sortPlants.value !== "") {
+    switch (sortPlants.value) {
+      case "name-asc":
+        displayedPlants.sort((a, b) => a.name.localeCompare(b.name));
+        break;
 
-function categoriesFilter() {
-  categoryFilter.addEventListener("change", () => {
-    if (categoryFilter.value === "all") {
-      displayPlants(plants);
-    } else {
-      let filtredCategory = plants.filter((plant) => {
-        return plant.category === categoryFilter.value;
-      });
-      displayPlants(filtredCategory);
+      case "name-desc":
+        displayedPlants.sort((a, b) => a.name.localeCompare(b.name)).reverse();
+        break;
+
+      case "price-asc":
+        displayedPlants.sort((a, b) => a.price - b.price);
+        break;
+
+      case "price-desc":
+        displayedPlants.sort((a, b) => a.price - b.price).reverse();
+        break;
+
+      case "quantity-asc":
+        displayedPlants.sort((a, b) => a.quantity - b.quantity);
+        break;
+
+      case "quantity-desc":
+        displayedPlants.sort((a, b) => a.quantity - b.quantity).reverse();
+        break;
     }
-  });
+  }
+
+  displayPlants(displayedPlants);
 }
 
 loadPlantsJson();
 searchInput();
 categoriesFilter();
+plantsSort();
+resetFilters();

@@ -47,3 +47,28 @@ function createPlantCard(plant) {
     </article>
   `;
 }
+
+function searchInput() {
+  plantSearch.addEventListener("input", () => {
+    scsDisplay();
+  });
+}
+
+function categoriesFilter() {
+  categoryFilter.addEventListener("change", () => {
+    scsDisplay();
+  });
+}
+
+function plantsSort() {
+  sortPlants.addEventListener("change", () => {
+    scsDisplay();
+  });
+}
+
+function resetFilters() {
+  resetFiltersButton.addEventListener("click", () => {
+    inventoryControls.reset();
+    displayPlants(plants)
+  });
+}
