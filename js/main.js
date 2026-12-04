@@ -150,3 +150,5 @@ plantsSort();
 resetFilters();
 addPlants();
 editPlants();
+updatePlants();
+deletePlants();
