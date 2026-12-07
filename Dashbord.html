@@ -9,6 +9,7 @@
     <script src="js/localstorage.js" defer></script>
     <script src="js/crud.js" defer></script>
     <script src="js/ui.js" defer></script>
+    <script src="js/weather.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="https://unpkg.com/notifyx@latest/dist/notifyx.min.js"></script>
 
@@ -170,11 +171,9 @@
             </button>
           </form>
 
-          <p id="weather-loading" class="mt-3 text-sm text-[#496653]" hidden>
+          <p id="weather-loading" class="mt-3 text-sm text-[#496653] hidden">
             Loading weather...
           </p>
-          <p id="weather-error" class="mt-3 text-sm text-[#B66C50]" hidden></p>
-          <p id="weather-status" class="mt-2 text-xs text-[#72796F]"></p>
         </div>
 
         <div
@@ -203,6 +202,18 @@
               ><span class="ml-1 text-sm">mm</span>
             </p>
           </article>
+
+          <div class="mt-4 border-l-2 border-[#B4935B] bg-[#EFE8DB] p-4">
+            <h3 class="text-sm font-semibold text-[#496653]">
+              Plant care advice
+            </h3>
+            <p
+              id="weather-advice"
+              class="mt-2 text-sm leading-6 text-[#26382E]"
+            >
+              Search for a city to get watering advice.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -516,7 +527,7 @@
             Save plant
           </button>
           <button
-            type="submit"
+            type="button"
             id="update-plant-button"
             class="rounded-sm bg-[#496653] px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] hover:bg-[#354F3E] focus:outline-none focus:ring-2 focus:ring-[#879985] focus:ring-offset-2 hidden"
           >
@@ -530,6 +541,7 @@
       class="border-t border-[#D4CBBB] px-4 py-6 text-center text-xs text-[#72796F] sm:px-8"
     >
       <p>FloraDesk · Nursery inventory</p>
+      <p>Made with ❤️ by <strong>Brahim Toussa</strong></p>
     </footer>
   </body>
 </html>
