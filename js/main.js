@@ -1,6 +1,5 @@
 let plants = [];
 const addPlantButton = document.getElementById("add-plant-button");
-const closePlantDialog = document.getElementById("close-plant-dialog");
 const plantDialog = document.getElementById("plant-dialog");
 const plantGrid = document.getElementById("plant-grid");
 const categoryFilter = document.getElementById("category-filter");
@@ -14,9 +13,6 @@ addPlantButton.addEventListener("click", (event) => {
   plantDialog.showModal();
 });
 
-closePlantDialog.addEventListener("click", () => {
-  plantDialog.close();
-});
 
 async function loadPlantsJson() {
   try {
@@ -49,17 +45,13 @@ function inventorySummary() {
   const totalQuantity = document.getElementById("total-quantity");
   const totalValue = document.getElementById("total-value");
   const criticalStockCount = document.getElementById("critical-stock-count");
-  let totalQuantityNumber = 0;
-  let totalValueNumber = 0;
 
   let criticalStockCountNumber = plants.filter(
     (plant) => plant.quantity <= 5,
   ).length;
 
-  plants.forEach((plant) => {
-    totalQuantityNumber += plant.quantity;
-    totalValueNumber += plant.quantity * plant.price;
-  });
+  const totalQuantityNumber = plants.reduce((sum, plant) => sum + plant.quantity, 0);
+  const totalValueNumber = plants.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
 
   totalReferences.textContent = plants.length;
   totalQuantity.textContent = totalQuantityNumber;
