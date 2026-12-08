@@ -48,7 +48,6 @@
             Overview
           </p>
           <h1
-            id="page-title"
             class="pb-2 font-serif text-3xl text-[#26382E] sm:text-4xl"
           >
             A clear view of your nursery.
@@ -158,13 +157,11 @@
                 id="city-input"
                 name="city"
                 placeholder="Search a city, e.g. Agadir"
-                autocomplete="address-level2"
                 class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-3 text-sm text-[#26382E] outline-none placeholder:text-[#9A9B8F] focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
               />
             </div>
             <button
               type="submit"
-              id="weather-search-button"
               class="self-end rounded-sm bg-[#496653] px-5 py-3 text-sm font-semibold text-[#FAF7F0] hover:bg-[#354F3E] focus:outline-none focus:ring-2 focus:ring-[#879985] focus:ring-offset-2"
             >
               Search
@@ -177,7 +174,7 @@
         </div>
 
         <div
-          class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3"
+          class="grid grid-cols-1 gap-3 sm:grid-cols-3"
         >
           <article class="border-l-2 border-[#879985] bg-[#EFE8DB] p-3">
             <h3 class="text-xs font-semibold text-[#72796F]">Temperature</h3>
@@ -229,7 +226,6 @@
               The collection
             </p>
             <h2
-              id="inventory-title"
               class="font-serif text-2xl text-[#26382E] sm:text-3xl"
             >
               Plant inventory
@@ -325,7 +321,7 @@
       </section>
     </main>
 
-    <!-- One dialog is reused for both adding and editing a plant -->
+    <!-- dialog -->
     <dialog
       id="plant-dialog"
       class="w-11/12 max-w-lg max-h-screen overflow-y-auto rounded-sm border border-[#D4CBBB] bg-[#FAF7F0] p-0 text-[#26382E] shadow-lg"
@@ -344,16 +340,7 @@
               Add a plant
             </h2>
           </div>
-          <button
-            type="button"
-            id="close-plant-dialog"
-            class="px-2 text-2xl leading-none text-[#72796F] hover:text-[#26382E]"
-          >
-            ×
-          </button>
         </div>
-
-        <input type="hidden" id="plant-id" name="id" />
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
@@ -370,10 +357,6 @@
               required
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
-            <small
-              id="plant-name-error"
-              class="mt-1 block text-xs text-[#B66C50]"
-            ></small>
           </div>
 
           <div class="sm:col-span-2">
@@ -460,10 +443,6 @@
               required
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
-            <small
-              id="plant-quantity-error"
-              class="mt-1 block text-xs text-[#B66C50]"
-            ></small>
           </div>
 
           <div>
@@ -482,10 +461,6 @@
               required
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
-            <small
-              id="plant-price-error"
-              class="mt-1 block text-xs text-[#B66C50]"
-            ></small>
           </div>
 
           <div class="sm:col-span-2">
@@ -502,14 +477,8 @@
               placeholder="https://..."
               class="w-full rounded-sm border border-[#D4CBBB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#879985] focus:ring-1 focus:ring-[#879985]"
             />
-            <small
-              id="plant-image-error"
-              class="mt-1 block text-xs text-[#B66C50]"
-            ></small>
           </div>
         </div>
-
-        <p id="plant-form-error" class="mt-4 text-sm text-[#B66C50]" hidden></p>
 
         <div class="mt-7 flex justify-end gap-3 border-t border-[#D4CBBB] pt-5">
           <button
